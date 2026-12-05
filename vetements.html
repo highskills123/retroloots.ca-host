@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Vêtements | Retro Loots</title>
+        <meta name="description"
+            content="Découvrez la collection de vêtements gaming rétro RetroLoots : t-shirts, hoodies, casquettes et accessoires.">
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <link rel="stylesheet" href="css/styles.css">
+        <script src="js/site.js" defer></script>
+        <script src="js/cart.js" defer></script>
+    </head>
+<body data-page="merch">
+
+<header class="site-header">
+    <div class="logo">
+        <a href="/">
+            <img src="logo.webp" alt="Retro Loots Logo">
+        </a>
+    </div>
+
+    <nav class="site-nav">
+        <a href="/" data-i18n-key="navHome">Home</a>
+        <div class="nav-dropdown">
+            <a href="/shop.html" class="nav-dropdown-trigger" data-i18n-key="navShop">Shop</a>
+            <div class="nav-dropdown-menu">
+                <a href="/shop.html?category=board-games" data-i18n-key="catBoardGames">Board Games</a>
+                <a href="/shop.html?category=video-games" data-i18n-key="catVideoGames">Video Games</a>
+                <a href="/shop.html?category=cards" data-i18n-key="catCards">Cards</a>
+                <a href="/shop.html?category=movies" data-i18n-key="catMovies">Movies</a>
+                <a href="/shop.html?category=toys" data-i18n-key="catToys">Toys</a>
+            </div>
+        </div>
+        <a href="/shipping.html" data-i18n-key="navShipping">Shipping</a>
+        <a href="/conditions.html" data-i18n-key="navConditions">Conditions</a>
+        <a href="/contact.html" data-i18n-key="navContact">Contact</a>
+        <a href="/inventory/" class="admin-only" data-i18n-key="navInventory">Inventory</a>
+    </nav>
+    <div class="header-top">
+        <button id="langToggle" class="lang-btn" aria-label="Switch language">FR</button>
+        <button id="cartButton" class="cart-btn" aria-label="Open cart" title="Cart">🛒 <span id="cartBadge" class="cart-badge">0</span></button>
+    </div>
+</header>
+
+    <main>
+      <section class="merch-banner merch-hero" aria-labelledby="collection-title"><div>
+        <span class="eyebrow" data-i18n-key="merchEyebrow">RETROLOOTS ORIGINALS</span>
+        <h1 id="collection-title" data-i18n-key="merchTitle">Wear your nostalgia.</h1>
+        <p data-i18n-key="merchIntro">Eight pieces inspired by the games we grew up with. We’re putting the finishing touches on the collection before opening orders.</p>
+      </div><span class="merch-status" data-i18n-key="merchSoon">Coming soon</span></section>
+      <section class="merch-grid" aria-labelledby="collection-title">
+        <article class="merch-card"><span class="merch-number" aria-hidden="true">01</span><h2 data-i18n-key="merchTshirt">Black retro T-shirt</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
+<article class="merch-card"><span class="merch-number" aria-hidden="true">02</span><h2 data-i18n-key="merchBlack">Black pixel hoodie</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
+<article class="merch-card"><span class="merch-number" aria-hidden="true">03</span><h2 data-i18n-key="merchCream">Cream retro hoodie</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
+<article class="merch-card"><span class="merch-number" aria-hidden="true">04</span><h2 data-i18n-key="merchCap">Black & teal snapback</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
+<article class="merch-card"><span class="merch-number" aria-hidden="true">05</span><h2 data-i18n-key="merchJoggers">Black retro joggers</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
+<article class="merch-card"><span class="merch-number" aria-hidden="true">06</span><h2 data-i18n-key="merchShorts">Black pixel shorts</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
+<article class="merch-card"><span class="merch-number" aria-hidden="true">07</span><h2 data-i18n-key="merchBeanie">Black embroidered beanie</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
+<article class="merch-card"><span class="merch-number" aria-hidden="true">08</span><h2 data-i18n-key="merchSocks">Retro pixel socks</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
+      </section>
+      <section class="shop-copy"><p data-i18n-key="merchNotice">Orders are not open yet. Final prices, sizes and shipping will be available at launch.</p>
+      <a class="button button-primary" href="/shop.html" data-i18n-key="merchReturn">Explore games & collectibles</a></section>
+        <aside id="cartPanel" class="cart-panel" aria-hidden="true">
+            <div class="cart-header">
+                <h3 data-i18n-key="cartTitle">Your Cart</h3>
+                <button id="closeCart" aria-label="Close cart">✕</button>
+            </div>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-footer">
+                <div class="cart-total"><span data-i18n-key="cartTotalLabel">Total:</span> <strong id="cartTotal">0.00</strong></div>
+                <button id="checkoutBtn" class="checkout-btn" data-i18n-key="checkoutButton">Checkout</button>
+            </div>
+        </aside>
+    </main>
+
+</body>
+    <footer class="site-footer">
+    <p>&copy; 2026 Retro Loots. All rights reserved.</p>
+    </footer>
+</html>

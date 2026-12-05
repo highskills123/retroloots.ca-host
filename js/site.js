@@ -17,6 +17,23 @@ const SiteLocale = (function() {
 
   const TRANSLATIONS = {
     en: {
+      navMerch: "Clothing",
+      merchEyebrow: "RETROLOOTS ORIGINALS",
+      merchTitle: "Wear your nostalgia.",
+      merchCopy: "Our first retro gaming collection: classic black, warm cream and bright arcade colours.",
+      merchCta: "Discover the collection",
+      merchSoon: "Coming soon",
+      merchIntro: "Eight pieces inspired by the games we grew up with. We’re putting the finishing touches on the collection before opening orders.",
+      merchNotice: "Orders are not open yet. Final prices, sizes and shipping will be available at launch.",
+      merchReturn: "Explore games & collectibles",
+      merchTshirt: "Black retro T-shirt",
+      merchBlack: "Black pixel hoodie",
+      merchCream: "Cream retro hoodie",
+      merchCap: "Black & teal snapback",
+      merchJoggers: "Black retro joggers",
+      merchShorts: "Black pixel shorts",
+      merchBeanie: "Black embroidered beanie",
+      merchSocks: "Retro pixel socks",
       navHome: 'Home',
       navShop: 'Shop',
       navInventory: 'Inventory',
@@ -111,6 +128,23 @@ const SiteLocale = (function() {
       conditionsModificationCopy: 'RetroLoots reserves the right to modify these terms at any time. Changes will be posted on this page.',
     },
     fr: {
+      navMerch: "Vêtements",
+      merchEyebrow: "LES ORIGINAUX RETROLOOTS",
+      merchTitle: "Porte ta nostalgie.",
+      merchCopy: "Notre première collection gaming rétro : du noir classique, du crème chaleureux et des couleurs d’arcade éclatantes.",
+      merchCta: "Découvrir la collection",
+      merchSoon: "Bientôt disponible",
+      merchIntro: "Huit pièces inspirées des jeux de notre enfance. On apporte les dernières touches à la collection avant l’ouverture des commandes.",
+      merchNotice: "Les commandes ne sont pas encore ouvertes. Les prix finaux, les tailles et la livraison seront disponibles au lancement.",
+      merchReturn: "Explorer les jeux et collectibles",
+      merchTshirt: "T-shirt rétro noir",
+      merchBlack: "Hoodie noir pixel",
+      merchCream: "Hoodie crème rétro",
+      merchCap: "Casquette noire et turquoise",
+      merchJoggers: "Jogging rétro noir",
+      merchShorts: "Shorts noirs pixel",
+      merchBeanie: "Tuque noire brodée",
+      merchSocks: "Bas rétro pixel",
       navHome: 'Accueil',
       navShop: 'Boutique',
       navInventory: 'Inventaire',
@@ -285,6 +319,18 @@ const SiteLocale = (function() {
 window.SiteLocale = SiteLocale;
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.site-nav').forEach((nav) => {
+    const link = document.createElement('a');
+    link.href = '/vetements.html';
+    link.dataset.i18nKey = 'navMerch';
+    link.textContent = 'Clothing';
+    if (document.body.dataset.page === 'merch') {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
+    const before = nav.querySelector('[data-i18n-key="navShipping"]');
+    nav.insertBefore(link, before);
+  });
   SiteLocale.init();
   updateAdminNavVisibility();
 });

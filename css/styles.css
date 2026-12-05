@@ -1708,3 +1708,16 @@ h2 .copy-icon {
         padding: 5px 6px;
     }
 }
+
+/* RetroLoots apparel collection */
+.merch-banner{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:clamp(1.5rem,5vw,4rem);margin:2rem 0;border:1px solid #384054;border-radius:18px;background:linear-gradient(125deg,#111524,#21203b);color:#fff;position:relative;overflow:hidden}
+.merch-banner::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#00d4dc 0 34%,#b315c1 34% 67%,#ff8c00 67%)}
+.merch-banner .eyebrow{color:#00d4dc}.merch-banner h1,.merch-banner h2{color:#fff;font-size:clamp(2rem,4vw,3.5rem);line-height:1.15;margin:.7rem 0 1rem}
+.merch-banner p{color:#e4e1ee;max-width:660px;line-height:1.7;margin:0 0 1.5rem}
+.merch-status{display:inline-block;flex-shrink:0;padding:.65rem 1rem;border:1px solid #00d4dc;border-radius:999px;color:#00d4dc;font-weight:700}
+.merch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:2rem 0}
+.merch-card{padding:1.5rem;border:1px solid #484b60;border-radius:12px;background:#151827;color:#fff;border-top:3px solid #00d4dc}
+.merch-card:nth-child(3n+2){border-top-color:#b315c1}.merch-card:nth-child(3n){border-top-color:#ff8c00}
+.merch-card h2{font-size:1.15rem;color:#fff;margin:1rem 0 .75rem}.merch-card p{color:#d8d9e3}.merch-number{color:#00d4dc;font-family:monospace;font-size:1.25rem}
+@media(max-width:900px){.merch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.site-nav{gap:8px}.site-nav>a,.site-nav .nav-dropdown-trigger{padding:8px 6px}}
+@media(max-width:600px){.merch-banner{align-items:flex-start;flex-direction:column}.merch-grid{grid-template-columns:1fr}.merch-banner .merch-status{font-size:.9rem}}
