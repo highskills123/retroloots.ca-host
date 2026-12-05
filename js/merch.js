@@ -3,6 +3,8 @@
   const fr = () => window.SiteLocale?.getLang() === 'fr';
   const t = (a,b) => fr() ? a : b;
   const money = cents => new Intl.NumberFormat(fr() ? 'fr-CA' : 'en-CA', { style:'currency', currency:'CAD' }).format(cents/100);
+  const variantLabel = title => title.replace(/\s*\/?\s*Seam thread color automatically matched to design/ig,'').replace(/\s*\/\s*$/,'').trim();
+  const sizeRank = title => { const sizes=['XS','S','M','L','XL','2XL','3XL','4XL','5XL']; const size=variantLabel(title).split(/\s*\/\s*/).find(x=>sizes.includes(x)); return size ? sizes.indexOf(size) : 99; };
   const grid = document.getElementById('merchProducts');
   if (!grid) return;
   let catalog, total, selection = [];
@@ -25,7 +27,7 @@
     selection.forEach(item=>{
       const {p,v}=selectedItem(item); if(!p||!v)return;
       subtotal+=v.price*item.quantity;
-      const row=el('div',null,'merch-cart-row'); row.append(el('span',`${p.title} — ${v.title}`));
+      const row=el('div',null,'merch-cart-row'); row.append(el('span',`${p.title} — ${variantLabel(v.title)}`));
       const qty=el('input');qty.type='number';qty.min='1';qty.max='10';qty.value=item.quantity;qty.setAttribute('aria-label',t('Quantité pour ','Quantity for ')+p.title+' '+v.title);
       qty.addEventListener('change',()=>{item.quantity=Math.max(1,Math.min(10,Number(qty.value)||1));save();});
       const remove=el('button',t('Retirer','Remove'),'button');remove.type='button';remove.addEventListener('click',()=>{selection=selection.filter(x=>x!==item);save();});
@@ -43,7 +45,8 @@
       const initial=p.images.find(i=>i.is_default)||p.images[0];if(initial)image.src=initial.src;
       const title=el('h2',p.title), price=el('p'), label=el('label',t('Couleur / taille','Colour / size'));
       const select=el('select'); select.id='variant-'+p.id;label.htmlFor=select.id;
-      p.variants.forEach(v=>{const o=el('option',v.title);o.value=v.id;select.append(o);});
+      [...p.variants].sort((a,b)=>sizeRank(a.title)-sizeRank(b.title)).forEach(v=>{const o=el('option',variantLabel(v.title));o.value=v.id;select.append(o);});
+      const medium=p.variants.find(v=>sizeRank(v.title)===2); if(medium)select.value=medium.id;
       const add=el('button',t('Ajouter aux vêtements','Add to clothing order'),'button button-primary');add.type='button';
       const change=()=>{const v=p.variants.find(v=>String(v.id)===select.value);price.textContent=v?money(v.price):t('Indisponible','Unavailable');add.disabled=!catalog.ready||!v;const i=p.images.find(i=>i.variant_ids.includes(v?.id))||initial;if(i)image.src=i.src;};
       select.addEventListener('change',change);change();
@@ -71,6 +74,6 @@
   form.addEventListener('input',invalidate);form.addEventListener('change',invalidate);
   form.addEventListener('submit',e=>{e.preventDefault();request(false);});
   payButton.addEventListener('click',()=>request(true));
-  window.SiteLocale?.onChange(()=>{if(catalog)render();});
+  window.SiteLocale?.onChange(()=>{invalidate();if(catalog)render();});
   fetch('/.netlify/functions/merch-catalog').then(async r=>{if(!r.ok)throw Error();catalog=await r.json();selection=selection.filter(i=>{const {v}=selectedItem(i);return v&&Number.isInteger(i.quantity)&&i.quantity>=1&&i.quantity<=10;});render();}).catch(()=>{note.textContent=t('La collection est temporairement indisponible. Réessaie dans un instant.','The collection is temporarily unavailable. Please try again shortly.');});
 })();
