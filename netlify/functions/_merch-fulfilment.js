@@ -5,7 +5,9 @@ async function fulfillMerch(event, session) {
   const id = session.metadata?.merchOrderId;
   if (!/^[a-f0-9-]{36}$/.test(id || '')) throw new Error('INVALID_MERCH_ORDER');
   connectLambda(event);
-  const store = getStore({ name:'retroloots-merch-orders', consistency:'strong' });
+  // Legacy Lambda provides the edge store. A missing/stale payment record fails
+  // closed; Stripe retries the webhook after the write has propagated.
+  const store = getStore({ name:'retroloots-merch-orders' });
   const record = await store.get(id, { type:'json' });
   if (!record || record.stripe_session !== session.id || session.amount_total !== record.total) throw new Error('MERCH_ORDER_MISMATCH');
   if (record.status === 'submitted') return;

@@ -15,6 +15,10 @@
   const quoteButton = document.getElementById('merchQuote');
   const payButton = document.getElementById('merchPay');
   const totals = document.getElementById('merchTotals');
+  const paidSession = new URLSearchParams(location.search).get('session_id');
+  if(paidSession) fetch('/.netlify/functions/merch-payment-status?session_id='+encodeURIComponent(paidSession)).then(r=>r.json()).then(data=>{
+    if(data.paid){selection=[];save();note.textContent=t('Paiement confirmé. Merci ! Ta commande sera transmise à Printify.','Payment confirmed. Thank you! Your order will be forwarded to Printify.');history.replaceState(null,'',location.pathname);}
+  }).catch(()=>{});
   function invalidate(){ total=undefined; payButton.hidden=true; totals.textContent=''; }
   function save(){ localStorage.setItem(KEY,JSON.stringify(selection)); invalidate(); renderCart(); }
   function selectedItem(item){

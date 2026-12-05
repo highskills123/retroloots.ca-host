@@ -13,7 +13,7 @@ exports.handler = async event => {
     if (!body.confirm) return reply(200, { currency: 'CAD', subtotal: q.subtotal, shipping: q.shipping, total: q.subtotal + q.shipping });
     if (body.expectedTotal !== q.subtotal + q.shipping) return reply(409, { error: 'QUOTE_CHANGED', subtotal: q.subtotal, shipping: q.shipping, total: q.subtotal + q.shipping });
     connectLambda(event);
-    const store = getStore({ name: 'retroloots-merch-orders', consistency: 'strong' });
+    const store = getStore({ name: 'retroloots-merch-orders' });
     const id = randomUUID();
     await store.setJSON(id, { ...q, status: 'awaiting_payment', total: q.subtotal + q.shipping }, { onlyIfNew: true });
     const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
@@ -25,7 +25,7 @@ exports.handler = async event => {
       payment_intent_data: { shipping: { name: a.first_name + ' ' + a.last_name, phone: a.phone, address: { line1:a.address1, line2:a.address2, city:a.city, postal_code:a.zip, state:a.region, country:a.country } } },
       metadata: { merchOrderId: id },
       expires_at: Math.floor(Date.now()/1000) + 1800,
-      success_url: `${process.env.URL || 'https://retroloots-ca.netlify.app'}/vetements.html?paid=1`,
+      success_url: `${process.env.URL || 'https://retroloots-ca.netlify.app'}/vetements.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.URL || 'https://retroloots-ca.netlify.app'}/vetements.html#merch-delivery`,
       custom_text: { submit: { message: 'Vêtements fabriqués sur commande et expédiés par nos partenaires Printify. / Clothing made to order and shipped by Printify partners.' } },
     }, { idempotencyKey: 'merch-session-' + id });
