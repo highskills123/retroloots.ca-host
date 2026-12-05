@@ -17,6 +17,15 @@ exports.handler = async (event) => {
 
   if (stripeEvent.type === "checkout.session.completed") {
     const session = stripeEvent.data.object;
+    if (session.metadata?.merchOrderId) {
+      try {
+        await require("./_merch-fulfilment").fulfillMerch(event, session);
+        return { statusCode: 200, body: "OK" };
+      } catch (err) {
+        console.error("Merch fulfillment:", err.message);
+        return { statusCode: 500, body: "Merch fulfillment pending retry" };
+      }
+    }
     const itemIds = JSON.parse(session.metadata.itemIds || "[]");
     const supabase = getServiceClient();
 
@@ -45,3 +54,4 @@ exports.handler = async (event) => {
 
   return { statusCode: 200, body: "OK" };
 };
+

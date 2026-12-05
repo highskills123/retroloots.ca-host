@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@netlify/blobs": "11.1.12",
     "@supabase/supabase-js": "^2.107.0",
-    "stripe": "^12.0.0",
-    "nodemailer": "^6.9.14"
+    "nodemailer": "^6.9.14",
+    "stripe": "^12.0.0"
   },
   "description": "Static Retro Loots storefront with Netlify checkout and admin functions.",
   "main": "server.py",

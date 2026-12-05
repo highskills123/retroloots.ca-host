@@ -10,6 +10,7 @@
         <link rel="stylesheet" href="css/styles.css">
         <script src="js/site.js" defer></script>
         <script src="js/cart.js" defer></script>
+        <script src="js/merch.js" defer></script>
     </head>
 <body data-page="merch">
 
@@ -49,18 +50,31 @@
         <h1 id="collection-title" data-i18n-key="merchTitle">Wear your nostalgia.</h1>
         <p data-i18n-key="merchIntro">Eight pieces inspired by the games we grew up with. We’re putting the finishing touches on the collection before opening orders.</p>
       </div><span class="merch-status" data-i18n-key="merchSoon">Coming soon</span></section>
-      <section class="merch-grid" aria-labelledby="collection-title">
-        <article class="merch-card"><span class="merch-number" aria-hidden="true">01</span><h2 data-i18n-key="merchTshirt">Black retro T-shirt</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
-<article class="merch-card"><span class="merch-number" aria-hidden="true">02</span><h2 data-i18n-key="merchBlack">Black pixel hoodie</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
-<article class="merch-card"><span class="merch-number" aria-hidden="true">03</span><h2 data-i18n-key="merchCream">Cream retro hoodie</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
-<article class="merch-card"><span class="merch-number" aria-hidden="true">04</span><h2 data-i18n-key="merchCap">Black & teal snapback</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
-<article class="merch-card"><span class="merch-number" aria-hidden="true">05</span><h2 data-i18n-key="merchJoggers">Black retro joggers</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
-<article class="merch-card"><span class="merch-number" aria-hidden="true">06</span><h2 data-i18n-key="merchShorts">Black pixel shorts</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
-<article class="merch-card"><span class="merch-number" aria-hidden="true">07</span><h2 data-i18n-key="merchBeanie">Black embroidered beanie</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
-<article class="merch-card"><span class="merch-number" aria-hidden="true">08</span><h2 data-i18n-key="merchSocks">Retro pixel socks</h2><p data-i18n-key="merchSoon">Coming soon</p></article>
+      <p id="merchMessage" role="status" aria-live="polite">Chargement de la collection / Loading collection…</p>
+      <section id="merchProducts" class="merch-grid" aria-labelledby="collection-title"></section>
+      <section class="shop-copy" aria-labelledby="merch-selection-title">
+        <h2 id="merch-selection-title">Sélection vêtements / Clothing selection</h2>
+        <div id="merchSelection"></div><p id="merchSubtotal"></p>
+        <form id="merchDelivery" hidden>
+          <h3>Livraison / Delivery</h3>
+          <p>Les coordonnées de livraison sont transmises à Printify pour calculer la livraison et préparer ta commande. / Delivery details are shared with Printify for shipping and fulfillment.</p>
+          <div class="merch-address">
+            <label>Prénom / First name<input name="first_name" autocomplete="given-name" required maxlength="100"></label>
+            <label>Nom / Last name<input name="last_name" autocomplete="family-name" required maxlength="100"></label>
+            <label>Courriel / Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+            <label>Téléphone / Phone<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label>
+            <label>Adresse / Address<input name="address1" autocomplete="address-line1" required maxlength="150"></label>
+            <label>Appartement / Apartment<input name="address2" autocomplete="address-line2" maxlength="150"></label>
+            <label>Ville / City<input name="city" autocomplete="address-level2" required maxlength="100"></label>
+            <label>Province / State<input name="region" autocomplete="address-level1" placeholder="QC, ON, NY…" pattern="[A-Z]{2}" required maxlength="2"></label>
+            <label>Code postal / ZIP<input name="zip" autocomplete="postal-code" required maxlength="20"></label>
+            <label>Pays / Country<select name="country"><option value="CA">Canada</option><option value="US">USA</option></select></label>
+          </div>
+          <button id="merchQuote" type="submit" class="button button-primary">Calculer la livraison / Calculate delivery</button>
+          <p id="merchTotals" role="status" aria-live="polite"></p>
+          <button id="merchPay" type="button" class="button button-primary" hidden>Payer en CAD / Pay in CAD</button>
+        </form>
       </section>
-      <section class="shop-copy"><p data-i18n-key="merchNotice">Orders are not open yet. Final prices, sizes and shipping will be available at launch.</p>
-      <a class="button button-primary" href="/shop.html" data-i18n-key="merchReturn">Explore games & collectibles</a></section>
         <aside id="cartPanel" class="cart-panel" aria-hidden="true">
             <div class="cart-header">
                 <h3 data-i18n-key="cartTitle">Your Cart</h3>
