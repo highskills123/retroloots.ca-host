@@ -20,6 +20,7 @@ exports.handler = async event => {
     const a = q.address;
     const session = await stripe.checkout.sessions.create({
       mode: 'payment', payment_method_types: ['card'], customer_email: a.email,
+      adaptive_pricing: { enabled: false },
       line_items: q.lines.map(l => ({ price_data: { currency: 'cad', product_data: { name: l.title }, unit_amount: l.unit_amount }, quantity: l.quantity })),
       shipping_options: [{ shipping_rate_data: { type: 'fixed_amount', fixed_amount: { amount: q.shipping, currency: 'cad' }, display_name: 'Livraison standard / Standard delivery' } }],
       payment_intent_data: { shipping: { name: a.first_name + ' ' + a.last_name, phone: a.phone, address: { line1:a.address1, line2:a.address2, city:a.city, postal_code:a.zip, state:a.region, country:a.country } } },
