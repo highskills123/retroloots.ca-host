@@ -13,7 +13,7 @@ const read=(xml,name)=>xml.match(new RegExp('<'+name+'(?: [^>]*)?>([\\s\\S]*?)</
 async function call(auth,name,body){
  const res=await fetch('https://api.ebay.com/ws/api.dll',{method:'POST',headers:{'X-EBAY-API-IAF-TOKEN':auth,'X-EBAY-API-CALL-NAME':name,'X-EBAY-API-SITEID':'2','X-EBAY-API-COMPATIBILITY-LEVEL':'1423','Content-Type':'text/xml'},body:'<?xml version="1.0" encoding="utf-8"?><'+name+'Request xmlns="urn:ebay:apis:eBLBaseComponents">'+body+'</'+name+'Request>'})
  const xml=await res.text()
- if(read(xml,'Ack')==='Failure')console.warn('Trading failure',read(xml,'LongMessage').replace(/[^a-zA-Z :.-]/g,' ').replace(/[a-zA-Z]{20,}/g,'...').slice(0,180))
+
  if(!res.ok||!['Success','Warning'].includes(read(xml,'Ack')))throw Error(name+' '+(read(xml,'ErrorCode').match(/^\d+$/)?.[0]||res.status))
  return xml
 }
@@ -52,7 +52,7 @@ exports.handler=async e=>{
  }
  if(q.start==='1'){
  const state=crypto.randomBytes(32).toString('hex')
- const url='https://auth.ebay.com/oauth2/authorize?'+new URLSearchParams({client_id:client,redirect_uri:runame,response_type:'code',scope,state})
+ const url='https://auth.ebay.ca/oauth2/authorize?'+new URLSearchParams({client_id:client,redirect_uri:runame,response_type:'code',scope,state})
  return reply(302,'',{Location:url,'Set-Cookie':'__Host-ebay='+state+'; Secure; HttpOnly; SameSite=Lax; Path=/; Max-Age=900'})
  }
  if(q.code){
@@ -64,6 +64,6 @@ exports.handler=async e=>{
  return reply(200,n+' annonces eBay synchronisées.')
  }
  const data=await store.get('catalog',{type:'json'})
- return reply(200,JSON.stringify(data&&Date.now()-data.updated<3600000?data:{items:[],version:2}),{'Content-Type':'application/json'})
+ return reply(200,JSON.stringify(data&&Date.now()-data.updated<3600000?data:{items:[],version:3}),{'Content-Type':'application/json'})
  }catch(err){console.error('eBay',/^(OAuth|GetUser|GetMyeBaySelling) \d+$/.test(err.message)?err.message:'sync failed');return reply(503,'Synchronisation indisponible')}
 }
