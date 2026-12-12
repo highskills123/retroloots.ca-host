@@ -7,3 +7,6 @@
 
 [functions]
   node_bundler = "esbuild"
+
+[functions."ebay-refresh"]
+  schedule = "*/15 * * * *"
