@@ -17,6 +17,10 @@ exports.handler = async (event) => {
 
   if (stripeEvent.type === "checkout.session.completed") {
     const session = stripeEvent.data.object;
+    if(session.metadata?.retroDirect==='1'){
+      try{await require('./_direct').settle(event,session);return {statusCode:200,body:'OK'}}
+      catch{return {statusCode:500,body:'Retry'}}
+    }
     if (session.metadata?.merchOrderId) {
       try {
         await require("./_merch-fulfilment").fulfillMerch(event, session);

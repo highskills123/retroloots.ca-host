@@ -6,7 +6,7 @@ function loadCart(){
 
 function saveCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
 
-function getTotal(cart){ return cart.reduce((s,i)=>s + (i.price * i.quantity),0); }
+function getTotal(cart){ return cart.reduce((s,i)=>s + ((i.price+(i.freight||0)/100) * i.quantity),0); }
 
 function updateBadge(){
   const cart = loadCart();
@@ -24,7 +24,14 @@ function renderCart(){
   cart.forEach(item => {
     const priceLabel = window.SiteLocale ? window.SiteLocale.formatCurrency(item.price) : `$${item.price.toFixed(2)}`;
     const el = document.createElement('div'); el.className = 'cart-item';
-    el.innerHTML = `<div><strong>${item.name}</strong><div style="font-size:.9rem;color:var(--accent-text)">${priceLabel} × ${item.quantity}</div></div><div><button data-id="${item.id}" class="qty-dec">-</button><span style="padding:0 8px">${item.quantity}</span><button data-id="${item.id}" class="qty-inc">+</button></div>`;
+    el.innerHTML = `<div><strong></strong><div style="font-size:.9rem;color:var(--accent-text)">${priceLabel} × ${item.quantity}</div></div><div><button data-id="${item.id}" class="qty-dec">-</button><span style="padding:0 8px">${item.quantity}</span><button data-id="${item.id}" class="qty-inc">+</button></div>`;
+    el.querySelector('strong').textContent=item.name;
+    if(String(item.id).startsWith('eb-')){
+      const note=document.createElement('small');
+      note.textContent='Livraison / Shipping · '+(item.freight*item.quantity/100).toFixed(2)+' CAD';
+      el.firstChild.append(note);
+      el.querySelector('.qty-inc').disabled=item.quantity>=item.max;
+    }
     container.appendChild(el);
   });
   totalEl.textContent = window.SiteLocale ? window.SiteLocale.formatCurrency(getTotal(cart)) : `$${getTotal(cart).toFixed(2)}`;
@@ -41,6 +48,7 @@ function addToCart(id,name,price,quantity=1){
 function changeQty(id,delta){
   const cart = loadCart();
   const idx = cart.findIndex(i=>i.id===id); if(idx===-1) return;
+  if(delta>0 && cart[idx].quantity>=cart[idx].max)return;
   cart[idx].quantity += delta; if(cart[idx].quantity<=0) cart.splice(idx,1);
   saveCart(cart); renderCart();
 }

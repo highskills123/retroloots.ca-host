@@ -65,8 +65,9 @@ exports.handler=async e=>{
  }
  const data=await store.get('catalog',{type:'json'})
  if(q.item){
- if(!data?.items.some(i=>i.id===q.item))return reply(404,'Absent')
+ if(!data?.items.some(i=>i.id===q.item&&!/\b(knives|knife|firearms?|rifles?|pistols?|guns?|ammunition|daggers?|swords?)\b/i.test(i.title)))return reply(404,'Absent')
  const item=await detail(await access(store),q.item)
+ item.buyable=require('./_direct').valid(item)
  return reply(200,JSON.stringify(item),{'Content-Type':'application/json'})
  }
  return reply(200,JSON.stringify(data&&Date.now()-data.updated<3600000?data:{items:[],version:3}),{'Content-Type':'application/json'})

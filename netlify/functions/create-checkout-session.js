@@ -17,6 +17,7 @@ exports.handler = async (event) => {
   }
 
   const items = Array.isArray(body.items) ? body.items : [];
+  if(items.some(i=>String(i?.id).startsWith('eb-')))return require('./_direct').checkout(event,items);
   const ids = [...new Set(items.map((item) => String(item.id)).filter(Boolean))];
 
   if (ids.length === 0) {
